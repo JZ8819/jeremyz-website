@@ -18,12 +18,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
     <style>
-
-      /* Temporarily hide randomizer */
-.randomizer {
-  display: none !important;
-}
-
       
       /* ─── RESET ───────────────────────────────────────────── */
       *,
@@ -230,14 +224,12 @@
         letter-spacing: 0.04em;
       }
       .about-right {
-        display: flex;
-        flex-direction: column;
-        gap: 2.5rem;
+       max-width: 460px;
       }
       .about-p {
         font-size: 14px;
         color: var(--text-muted);
-        line-height: 1.9;
+        line-height: 1.55;
       }
       .about-p span {
         color: var(--text);
