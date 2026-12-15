@@ -1,0 +1,406 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeremy Zelken — Editing</title>
+    <link rel="icon" href="favicon.svg">
+    <meta name="description" content="Selected editorial work by Jeremy Zelken." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* RESET */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html { scroll-behavior: smooth; }
+
+      /* VARIABLES */
+      :root {
+        --bg: #f8f7f3;
+        --border: rgba(0, 0, 0, 0.1);
+        --text: #111111;
+        --text-muted: #777777;
+        --text-dim: #aaaaaa;
+        --serif: Times, serif;
+        --mono: "Geist Mono", monospace;
+      }
+
+      /* BASE */
+      body {
+        font-family: var(--serif);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+
+      /* NAVIGATION */
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 52px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        padding: 0 2.5rem;
+      }
+
+      .nav-inner {
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        font-family: var(--serif);
+        font-size: 18px;
+        font-weight: 300;
+        color: var(--text);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links { display: flex; list-style: none; }
+
+      .nav-links a {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-decoration: none;
+        padding: 6px 14px;
+        letter-spacing: 0.05em;
+        transition: color 0.2s;
+        border-radius: 4px;
+      }
+
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] { color: var(--text); }
+
+      /* PAGE */
+      .section {
+        padding: 8rem 2.5rem 7rem;
+        min-height: calc(100vh - 60px);
+      }
+
+      .container { max-width: 1000px; margin: 0 auto; }
+
+      .page-title {
+        font-family: var(--serif);
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        margin-bottom: 3rem;
+      }
+
+      /* PUBLICATION ROWS */
+      .publication-group { margin-bottom: 3.25rem; }
+
+      .publication-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.15rem;
+      }
+
+      .publication-title {
+        font-family: var(--serif);
+        font-size: 1.3rem;
+        font-weight: 400;
+      }
+
+      .publication-role {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      .issue-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem;
+      }
+
+      .issue { min-width: 0; }
+
+      .issue-title {
+        font-family: var(--serif);
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--text-muted);
+        margin-bottom: 0.55rem;
+      }
+
+      /* MINI PAGE VIEWERS */
+      .viewer { width: 100%; }
+
+      .page-stage {
+        width: 100%;
+        height: 390px;
+        background: #fff;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .page-stage img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .viewer-controls {
+        margin-top: 0.45rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .viewer-button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        font-family: var(--serif);
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 0.1rem 0.35rem;
+        transition: opacity 0.2s;
+      }
+
+      .viewer-button:hover { opacity: 0.55; }
+      .viewer-button:disabled { opacity: 0.2; cursor: default; }
+
+      .page-count {
+        color: var(--text-muted);
+        font-size: 10px;
+        letter-spacing: 0.04em;
+        font-family: var(--mono);
+      }
+
+      .publication-link {
+        display: inline-block;
+        margin-top: 0.45rem;
+        color: var(--text-muted);
+        font-family: var(--serif);
+        font-size: 0.9rem;
+        text-decoration: none;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 2px;
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .publication-link:hover {
+        color: var(--text);
+        border-color: var(--text);
+      }
+
+      /* FOOTER */
+      .footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; }
+      .footer-inner { max-width: 1000px; margin: 0 auto; }
+
+      /* RESPONSIVE */
+      @media (max-width: 800px) {
+        .issue-grid { gap: 1.1rem; }
+        .page-stage { height: 330px; }
+      }
+
+      @media (max-width: 700px) {
+        .nav { padding: 0 1.25rem; }
+        .nav-links a { font-size: 10px; padding: 6px 9px; }
+        .section { padding: 7rem 1.25rem 5rem; }
+        .page-title { margin-bottom: 2.5rem; }
+        .publication-group { margin-bottom: 2.75rem; }
+        .issue-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 1.5rem;
+        }
+        .publication-heading { flex-wrap: wrap; gap: 0.2rem 1rem; }
+        .page-stage { height: 360px; }
+      }
+
+      @media (max-width: 440px) {
+        .issue-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        .issue { max-width: 320px; }
+        .page-stage { height: 400px; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">Jeremy Zelken</a>
+        <ul class="nav-links">
+          <li><a href="writing.html">Writing</a></li>
+          <li><a href="editing.html" aria-current="page">Editing</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- EDITING -->
+    <section id="editing" class="section">
+      <div class="container">
+        <h1 class="page-title">Editing</h1>
+
+        <!-- SCRIVENER CREATIVE REVIEW: newest to oldest -->
+        <section class="publication-group" aria-labelledby="scrivener-heading">
+          <div class="publication-heading">
+            <h2 class="publication-title" id="scrivener-heading">Scrivener Creative Review</h2>
+            <div class="publication-role">Editor</div>
+          </div>
+
+          <div class="issue-grid">
+            <article class="issue">
+              <h3 class="issue-title">Fall 2026</h3>
+              <div class="viewer" data-pages='["images/editing/scrivener-fall-2026-1.jpg","images/editing/scrivener-fall-2026-2.jpg","images/editing/scrivener-fall-2026-3.jpg"]' data-alt="Scrivener Creative Review, Fall 2026">
+                <div class="page-stage"><img src="images/editing/scrivener-fall-2026-1.jpg" alt="Scrivener Creative Review, Fall 2026 — cover"></div>
+                <div class="viewer-controls">
+                  <button class="viewer-button previous-page" type="button" aria-label="Previous page">←</button>
+                  <span class="page-count" aria-live="polite">1 / 3</span>
+                  <button class="viewer-button next-page" type="button" aria-label="Next page">→</button>
+                </div>
+              </div>
+              <!-- Replace # with the official link to this full issue. -->
+              <a class="publication-link" href="#" target="_blank" rel="noopener noreferrer">Full issue ↗</a>
+            </article>
+
+            <article class="issue">
+              <h3 class="issue-title">Spring 2026</h3>
+              <div class="viewer" data-pages='["images/editing/scrivener-spring-2026-1.jpg","images/editing/scrivener-spring-2026-2.jpg","images/editing/scrivener-spring-2026-3.jpg"]' data-alt="Scrivener Creative Review, Spring 2026">
+                <div class="page-stage"><img src="images/editing/scrivener-spring-2026-1.jpg" alt="Scrivener Creative Review, Spring 2026 — cover"></div>
+                <div class="viewer-controls">
+                  <button class="viewer-button previous-page" type="button" aria-label="Previous page">←</button>
+                  <span class="page-count" aria-live="polite">1 / 3</span>
+                  <button class="viewer-button next-page" type="button" aria-label="Next page">→</button>
+                </div>
+              </div>
+              <a class="publication-link" href="#" target="_blank" rel="noopener noreferrer">Full issue ↗</a>
+            </article>
+
+            <article class="issue">
+              <h3 class="issue-title">Winter 2025</h3>
+              <div class="viewer" data-pages='["images/editing/scrivener-winter-2025-1.jpg","images/editing/scrivener-winter-2025-2.jpg","images/editing/scrivener-winter-2025-3.jpg"]' data-alt="Scrivener Creative Review, Winter 2025">
+                <div class="page-stage"><img src="images/editing/scrivener-winter-2025-1.jpg" alt="Scrivener Creative Review, Winter 2025 — cover"></div>
+                <div class="viewer-controls">
+                  <button class="viewer-button previous-page" type="button" aria-label="Previous page">←</button>
+                  <span class="page-count" aria-live="polite">1 / 3</span>
+                  <button class="viewer-button next-page" type="button" aria-label="Next page">→</button>
+                </div>
+              </div>
+              <a class="publication-link" href="#" target="_blank" rel="noopener noreferrer">Full issue ↗</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- THE VEG: newest to oldest -->
+        <section class="publication-group" aria-labelledby="veg-heading">
+          <div class="publication-heading">
+            <h2 class="publication-title" id="veg-heading">The Veg Magazine</h2>
+            <div class="publication-role">Editor</div>
+          </div>
+
+          <div class="issue-grid">
+            <article class="issue">
+              <h3 class="issue-title">Fall 2026</h3>
+              <div class="viewer" data-pages='["images/editing/veg-fall-2026-1.jpg","images/editing/veg-fall-2026-2.jpg","images/editing/veg-fall-2026-3.jpg"]' data-alt="The Veg Magazine, Fall 2026">
+                <div class="page-stage"><img src="images/editing/veg-fall-2026-1.jpg" alt="The Veg Magazine, Fall 2026 — cover"></div>
+                <div class="viewer-controls">
+                  <button class="viewer-button previous-page" type="button" aria-label="Previous page">←</button>
+                  <span class="page-count" aria-live="polite">1 / 3</span>
+                  <button class="viewer-button next-page" type="button" aria-label="Next page">→</button>
+                </div>
+              </div>
+              <a class="publication-link" href="#" target="_blank" rel="noopener noreferrer">Full issue ↗</a>
+            </article>
+
+            <article class="issue">
+              <h3 class="issue-title">Winter 2026</h3>
+              <div class="viewer" data-pages='["images/editing/veg-winter-2026-1.jpg","images/editing/veg-winter-2026-2.jpg","images/editing/veg-winter-2026-3.jpg"]' data-alt="The Veg Magazine, Winter 2026">
+                <div class="page-stage"><img src="images/editing/veg-winter-2026-1.jpg" alt="The Veg Magazine, Winter 2026 — cover"></div>
+                <div class="viewer-controls">
+                  <button class="viewer-button previous-page" type="button" aria-label="Previous page">←</button>
+                  <span class="page-count" aria-live="polite">1 / 3</span>
+                  <button class="viewer-button next-page" type="button" aria-label="Next page">→</button>
+                </div>
+              </div>
+              <a class="publication-link" href="#" target="_blank" rel="noopener noreferrer">Full issue ↗</a>
+            </article>
+
+            <article class="issue">
+              <h3 class="issue-title">Fall 2025</h3>
+              <div class="viewer" data-pages='["images/editing/veg-fall-2025-1.jpg","images/editing/veg-fall-2025-2.jpg","images/editing/veg-fall-2025-3.jpg"]' data-alt="The Veg Magazine, Fall 2025">
+                <div class="page-stage"><img src="images/editing/veg-fall-2025-1.jpg" alt="The Veg Magazine, Fall 2025 — cover"></div>
+                <div class="viewer-controls">
+                  <button class="viewer-button previous-page" type="button" aria-label="Previous page">←</button>
+                  <span class="page-count" aria-live="polite">1 / 3</span>
+                  <button class="viewer-button next-page" type="button" aria-label="Next page">→</button>
+                </div>
+              </div>
+              <a class="publication-link" href="#" target="_blank" rel="noopener noreferrer">Full issue ↗</a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer"><div class="footer-inner"></div></footer>
+
+    <script>
+      // Each issue has its own independent page viewer.
+      document.querySelectorAll(".viewer").forEach((viewer) => {
+        const pages = JSON.parse(viewer.dataset.pages);
+        const image = viewer.querySelector(".page-stage img");
+        const count = viewer.querySelector(".page-count");
+        const previous = viewer.querySelector(".previous-page");
+        const next = viewer.querySelector(".next-page");
+        let currentPage = 0;
+
+        function showPage(index) {
+          currentPage = index;
+          image.src = pages[currentPage];
+          image.alt = `${viewer.dataset.alt} — preview page ${currentPage + 1}`;
+          count.textContent = `${currentPage + 1} / ${pages.length}`;
+          previous.disabled = currentPage === 0;
+          next.disabled = currentPage === pages.length - 1;
+        }
+
+        previous.addEventListener("click", () => {
+          if (currentPage > 0) showPage(currentPage - 1);
+        });
+
+        next.addEventListener("click", () => {
+          if (currentPage < pages.length - 1) showPage(currentPage + 1);
+        });
+
+        showPage(0);
+      });
+    </script>
+  </body>
+</html>
